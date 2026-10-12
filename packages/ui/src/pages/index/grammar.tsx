@@ -248,8 +248,11 @@ function GrammarWorld({ save, poolN, onStart, onDrill, onSound }: {
         })}
       </View>
       <View className="sound-section">
-        <View className="grammar-sec-title">🎧 发音辨音 · Sound Detectives</View>
-        <View className="grammar-sec-sub">听声音，从两个近音词里选出你听到的那个。专治中国耳朵分不清的音对。</View>
+        <View className="sound-section-heading">
+          <View className="grammar-sec-title">🎧 发音辨音</View>
+          <View className="sound-section-kicker">Sound Detectives · 听音训练</View>
+        </View>
+        <View className="grammar-sec-sub">播放一个词，从两个近音词中选出你听到的那个。专练耳朵对细微发音的辨别力。</View>
         <View className="sound-groups">
           {SOUND_PAIRS.map((g) => {
             const gDone = !!soundDone[g.id];
@@ -521,7 +524,7 @@ function SoundView({ g, onDone, onExit }: {
   return (
     <View className="adventure-box grammar-play">
       <View className="adv-head">
-        <View className="adv-title">{g.emoji} {g.name}</View>
+        <View className="adv-title sound-title">{g.emoji} {g.name}<Text className="sound-title-label">听音训练</Text></View>
         <View className="btn btn-ghost" onClick={onExit}>✕ 退出</View>
       </View>
       <View className="adv-progress">
@@ -596,8 +599,9 @@ function SoundQ({ g, qIdx, correctRef, onNext }: {
   };
   return (
     <View className="sound-body">
-      <View className="gq-type-tag">🎧 听声音，选出你听到的词</View>
-      <View className="btn btn-big btn-primary sound-play" onClick={() => speak(target, 0.7)}>🔊 播放</View>
+      <View className="gq-type-tag sound-type-tag">听音辨词 · 近音对比</View>
+      <View className="sound-instruction">先听清楚，再从下面两个词中选择</View>
+      <View className="btn btn-big btn-primary sound-play" onClick={() => speak(target, 0.7)}>🔊 播放单词</View>
       <View className="sound-opts">
         {shuffled.map((w) => (
           <View

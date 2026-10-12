@@ -524,10 +524,25 @@ html:root .taro_page {
 .grammar-level .gl-desc { font-size: 13px; color: var(--sub); margin-top: 2px; }
 .grammar-level .gl-meta { font-size: 12px; color: var(--green); margin-top: 4px; font-weight: 600; }
 
-/* 辨音区块 */
-.grammar-sec-title { font-size: 18px; font-weight: 700; margin-top: 30px; }
-.grammar-sec-sub { font-size: 13px; color: var(--sub); margin: 6px 0 12px; }
-.sound-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+/* 发音辨音：独立的音频训练区，不与语法关卡混用视觉层级 */
+.sound-section {
+  margin-top: 30px;
+  padding: 16px 14px 14px;
+  border: 1px solid #d8e1ef;
+  border-radius: 16px;
+  background: #f7faff;
+}
+.sound-section-heading { display: flex; align-items: baseline; gap: 9px; }
+.grammar-sec-title { font-size: 18px; font-weight: 700; margin-top: 0; color: #345b86; }
+.sound-section-kicker { font-size: 11px; color: #6f8eae; font-weight: 700; letter-spacing: .04em; }
+.grammar-sec-sub { font-size: 13px; color: #66809e; margin: 6px 0 12px; line-height: 1.55; }
+.sound-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; }
+.sound-group { background: #fff; border-color: #d8e1ef; }
+.sound-group:hover { border-color: #7ca3cf; }
+.sound-group .gl-num { background: #e9f1fb; color: #4f7ca9; }
+.sound-group .gl-meta { color: #4f7ca9; }
+.sound-group.done .gl-num { background: #5f8db8; color: #fff; }
+.sound-group.done .gl-meta { color: #4f7ca9; }
 
 /* 答题主区 */
 .grammar-body { margin-top: 14px; }
@@ -657,13 +672,17 @@ html:root .taro_page {
   animation: bounceIn .4s var(--bounce);
 }
 
-/* 发音辨音 */
-.sound-body { text-align: center; padding: 8px 0; }
-.sound-play { margin: 18px auto 6px; font-size: 18px; }
-.sound-opts { display: flex; gap: 14px; justify-content: center; margin-top: 16px; }
+/* 发音辨音：播放、选择、对比三步流程 */
+.sound-title { color: #345b86; }
+.sound-title-label { display: inline-block; margin-left: 8px; font-size: 10px; color: #6f8eae; font-weight: 700; letter-spacing: .05em; vertical-align: middle; }
+.sound-body { text-align: center; padding: 10px 0 4px; }
+.sound-type-tag { color: #4f7ca9; background: #e9f1fb; }
+.sound-instruction { margin-top: 12px; color: #66809e; font-size: 14px; }
+.sound-play { margin: 14px auto 6px; font-size: 17px; background: #5f8db8; }
+.sound-opts { display: flex; gap: 12px; justify-content: center; margin-top: 16px; }
 .sound-opt {
-  background: var(--card);
-  border: 2px solid var(--border);
+  background: #fff;
+  border: 2px solid #d8e1ef;
   border-radius: var(--radius-card);
   padding: 18px 30px;
   font-size: 22px;
@@ -673,9 +692,11 @@ html:root .taro_page {
   color: var(--ink);
   transition: transform .12s ease, border-color .12s ease;
 }
-.sound-opt:hover { transform: translateY(-2px); border-color: var(--green); }
-.sound-opt.right { border-color: var(--green); background: var(--green-soft); color: var(--green); animation: squish .45s var(--bounce); }
+.sound-opt:hover { transform: translateY(-2px); border-color: #6f9bc8; }
+.sound-opt.right { border-color: #5f8db8; background: #e9f1fb; color: #345b86; animation: squish .45s var(--bounce); }
 .sound-opt.wrong { border-color: var(--error-red); background: var(--error-red-soft); color: var(--error-red); animation: wiggle .4s ease; }
+.sound-body .gq-ok { background: #e9f1fb; color: #345b86; }
+.sound-body .gq-no { background: #fff5e8; color: #a56b32; }
 .sound-body .grammar-feedback { text-align: left; }
 
 /* 进度数字 */
