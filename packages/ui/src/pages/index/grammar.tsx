@@ -358,6 +358,7 @@ function FixQ({ q, lvId, qIdx, record, onCorrect, onWrong }: any) {
           <View
             key={i}
             className={`adv-opt${answered && opt.ok ? " right" : ""}${answered && !opt.ok && opt.text === pickedText ? " wrong" : ""}`}
+            data-choice={String.fromCharCode(65 + i)}
             onClick={() => pick(opt)}
           >
             <Text className="opt-text">{opt.text}</Text>
