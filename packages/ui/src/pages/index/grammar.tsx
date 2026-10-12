@@ -208,7 +208,7 @@ function GrammarWorld({ save, poolN, onStart, onDrill, onSound }: {
   const wrongPool = save.grammarWrongPool || {};
   return (
     <View className="adventure-box grammar-map">
-      <View className="adv-intro">三大题型打通语法关：🔧 修句师选对句 → 🏭 句子工厂拼语序 → 🔍 语法侦探揪错词。每关 8-9 题，通关解锁下一关。</View>
+      <View className="adv-intro grammar-intro"><Text className="grammar-intro-title">三大题型，循序闯关</Text><Text className="grammar-intro-sub">修句 · 排序 · 找错　每关 8–9 题，通关解锁下一关</Text></View>
       <View
         className={`grammar-drill-entry${poolN ? " has-pool" : ""}`}
         onClick={() => { if (!poolN) return; onDrill(); }}
