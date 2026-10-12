@@ -297,7 +297,7 @@ function PlayView({ lv, qIdx, record, onCorrect, onWrong, onExit }: {
       <View className="grammar-body">
         {q.type === "fix" ? <FixQ q={q} lvId={lv.id} qIdx={qIdx} record={record} onCorrect={onCorrect} onWrong={onWrong} />
           : q.type === "factory" ? <FactoryQ q={q} lvId={lv.id} qIdx={qIdx} record={record} onCorrect={onCorrect} onWrong={onWrong} />
-          : <DetectiveQ q={q} lvId={lv.id} qIdx={qIdx} record={record} onCorrect={onCorrect} onWrong={onWrong} />}
+          : <DetectiveQ key={`detective:${lv.id}:${qIdx}`} q={q} lvId={lv.id} qIdx={qIdx} record={record} onCorrect={onCorrect} onWrong={onWrong} />}
       </View>
       <View className="grammar-feedback" />
     </View>
@@ -328,7 +328,7 @@ function DrillView({ item, idx, total, record, onCorrect, onWrong, onExit }: {
       <View className="grammar-body">
         {q.type === "fix" ? <FixQ q={q} lvId={lv.id} qIdx={item.qIdx} record={record} onCorrect={onCorrect} onWrong={() => onWrong()} />
           : q.type === "factory" ? <FactoryQ q={q} lvId={lv.id} qIdx={item.qIdx} record={record} onCorrect={onCorrect} onWrong={() => onWrong()} />
-          : <DetectiveQ q={q} lvId={lv.id} qIdx={item.qIdx} record={record} onCorrect={onCorrect} onWrong={() => onWrong()} />}
+          : <DetectiveQ key={`detective:drill:${idx}:${item.qIdx}`} q={q} lvId={lv.id} qIdx={item.qIdx} record={record} onCorrect={onCorrect} onWrong={() => onWrong()} />}
       </View>
     </View>
   );
@@ -436,6 +436,12 @@ function DetectiveQ({ q, lvId, qIdx, record, onCorrect, onWrong }: any) {
   const retryTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => () => { if (retryTimer.current) clearTimeout(retryTimer.current); }, []);
+  useEffect(() => {
+    if (retryTimer.current) clearTimeout(retryTimer.current);
+    setAnswered(false);
+    setFeedback(null);
+    setWrongTok(null);
+  }, [q, qIdx]);
 
   const answer = (isCorrect: boolean, tok?: string) => {
     if (answered) return;
