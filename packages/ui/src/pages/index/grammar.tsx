@@ -428,8 +428,13 @@ function FactoryQ({ q, lvId, qIdx, record, onCorrect, onWrong }: any) {
 
 // ---------- 题型三：语法侦探（点错词 + 无错陷阱） ----------
 function DetectiveQ({ q, lvId, qIdx, record, onCorrect, onWrong }: any) {
+  // bad 可能是多词短语（如 "you are"），必须按连续 token 匹配；
+  // 只按单词 includes 会把 is/are 这类题的状态判断与显示混在一起。
   const badWords = q.bad ? q.bad.split(" ") : [];
   const tokens = q.sentence.split(" ");
+  const badStart = q.bad
+    ? tokens.findIndex((_tok: string, i: number) => tokens.slice(i, i + badWords.length).map((t: string) => t.replace(/[.,!?]/g, "")).join(" ") === q.bad)
+    : -1;
   const [answered, setAnswered] = useState(false);
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
   const [wrongTok, setWrongTok] = useState<string | null>(null);
@@ -476,13 +481,14 @@ function DetectiveQ({ q, lvId, qIdx, record, onCorrect, onWrong }: any) {
       <View className="gq-sentence">
         {tokens.map((tok: string, i: number) => {
           const clean = tok.replace(/[.,!?]/g, "");
-          const isRight = answered && feedback?.ok && badWords.includes(clean);
+          const isBadToken = badStart >= 0 && i >= badStart && i < badStart + badWords.length;
+          const isRight = answered && feedback?.ok && isBadToken;
           const isWrong = wrongTok === tok;
           return (
             <Text
               key={i}
               className={`detective-word${isRight ? " right" : ""}${isWrong ? " wrong" : ""}`}
-              onClick={() => answer(badWords.includes(clean), tok)}
+              onClick={() => answer(isBadToken, tok)}
             >{tok}</Text>
           );
         })}
