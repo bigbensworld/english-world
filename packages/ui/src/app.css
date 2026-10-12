@@ -687,6 +687,32 @@ html:root .taro_page {
   .gq-sentence { font-size: 17px; }
 }
 
+/* 语法闯关结算页 */
+.grammar-play .quiz-card {
+  margin-top: 8px;
+  padding: 28px 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--card);
+  text-align: center;
+  box-shadow: 0 10px 24px rgba(44,44,42,.08);
+}
+.grammar-play .quiz-card .finish-big {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: var(--green-soft);
+  font-size: 34px;
+}
+.grammar-play .quiz-card .finish-h { font-size: 22px; font-weight: 800; color: var(--ink); }
+.grammar-play .quiz-card .finish-p { max-width: 300px; margin: 8px auto 0; color: var(--sub); font-size: 14px; line-height: 1.65; }
+.grammar-play .quiz-card .finish-btns { display: flex; flex-direction: column; gap: 9px; margin-top: 20px; }
+.grammar-play .quiz-card .finish-btns .btn { width: 100%; }
+.grammar-play .quiz-card .finish-btns .btn:not(.btn-primary) { background: transparent; }
+
 /* 错题重刷入口：与关卡卡片同一尺寸体系，用状态色轻量突出 */
 .grammar-drill-entry {
   display: flex;

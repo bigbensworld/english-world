@@ -433,6 +433,9 @@ function DetectiveQ({ q, lvId, qIdx, record, onCorrect, onWrong }: any) {
   const [answered, setAnswered] = useState(false);
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
   const [wrongTok, setWrongTok] = useState<string | null>(null);
+  const retryTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => { if (retryTimer.current) clearTimeout(retryTimer.current); }, []);
 
   const answer = (isCorrect: boolean, tok?: string) => {
     if (answered) return;
@@ -458,7 +461,7 @@ function DetectiveQ({ q, lvId, qIdx, record, onCorrect, onWrong }: any) {
           : "🤔 这句话里确实有错误，再找找。",
       });
       // 答错重试：重渲染本题（保留记录，计入成绩）
-      setTimeout(() => { setAnswered(false); setFeedback(null); setWrongTok(null); }, 1600);
+      retryTimer.current = setTimeout(() => { setAnswered(false); setFeedback(null); setWrongTok(null); }, 1600);
     }
   };
   return (
