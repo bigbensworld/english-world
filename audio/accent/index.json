@@ -1,0 +1,162 @@
+{
+ "qty1_ng": {
+  "item": "qty1",
+  "accent": "ng"
+ },
+ "qty1_ke": {
+  "item": "qty1",
+  "accent": "ke"
+ },
+ "qty1_ru": {
+  "item": "qty1",
+  "accent": "ru"
+ },
+ "qty1_sg": {
+  "item": "qty1",
+  "accent": "sg"
+ },
+ "qty1_in": {
+  "item": "qty1",
+  "accent": "in"
+ },
+ "price1_ng": {
+  "item": "price1",
+  "accent": "ng"
+ },
+ "price1_ke": {
+  "item": "price1",
+  "accent": "ke"
+ },
+ "price1_ru": {
+  "item": "price1",
+  "accent": "ru"
+ },
+ "price1_sg": {
+  "item": "price1",
+  "accent": "sg"
+ },
+ "price1_in": {
+  "item": "price1",
+  "accent": "in"
+ },
+ "date1_ng": {
+  "item": "date1",
+  "accent": "ng"
+ },
+ "date1_ke": {
+  "item": "date1",
+  "accent": "ke"
+ },
+ "date1_ru": {
+  "item": "date1",
+  "accent": "ru"
+ },
+ "date1_sg": {
+  "item": "date1",
+  "accent": "sg"
+ },
+ "date1_in": {
+  "item": "date1",
+  "accent": "in"
+ },
+ "moq1_ng": {
+  "item": "moq1",
+  "accent": "ng"
+ },
+ "moq1_ke": {
+  "item": "moq1",
+  "accent": "ke"
+ },
+ "moq1_ru": {
+  "item": "moq1",
+  "accent": "ru"
+ },
+ "moq1_sg": {
+  "item": "moq1",
+  "accent": "sg"
+ },
+ "moq1_in": {
+  "item": "moq1",
+  "accent": "in"
+ },
+ "problem1_ng": {
+  "item": "problem1",
+  "accent": "ng"
+ },
+ "problem1_ke": {
+  "item": "problem1",
+  "accent": "ke"
+ },
+ "problem1_ru": {
+  "item": "problem1",
+  "accent": "ru"
+ },
+ "problem1_sg": {
+  "item": "problem1",
+  "accent": "sg"
+ },
+ "problem1_in": {
+  "item": "problem1",
+  "accent": "in"
+ },
+ "pay1_ng": {
+  "item": "pay1",
+  "accent": "ng"
+ },
+ "pay1_ke": {
+  "item": "pay1",
+  "accent": "ke"
+ },
+ "pay1_ru": {
+  "item": "pay1",
+  "accent": "ru"
+ },
+ "pay1_sg": {
+  "item": "pay1",
+  "accent": "sg"
+ },
+ "pay1_in": {
+  "item": "pay1",
+  "accent": "in"
+ },
+ "lead1_ng": {
+  "item": "lead1",
+  "accent": "ng"
+ },
+ "lead1_ke": {
+  "item": "lead1",
+  "accent": "ke"
+ },
+ "lead1_ru": {
+  "item": "lead1",
+  "accent": "ru"
+ },
+ "lead1_sg": {
+  "item": "lead1",
+  "accent": "sg"
+ },
+ "lead1_in": {
+  "item": "lead1",
+  "accent": "in"
+ },
+ "discount1_ng": {
+  "item": "discount1",
+  "accent": "ng"
+ },
+ "discount1_ke": {
+  "item": "discount1",
+  "accent": "ke"
+ },
+ "discount1_ru": {
+  "item": "discount1",
+  "accent": "ru"
+ },
+ "discount1_sg": {
+  "item": "discount1",
+  "accent": "sg"
+ },
+ "discount1_in": {
+  "item": "discount1",
+  "accent": "in"
+ }
+}

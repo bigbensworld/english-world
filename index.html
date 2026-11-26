@@ -12,7 +12,8 @@
   <div class="hud">
     <div class="hud-item words">📖 <b id="wordCount">0</b> 词</div>
     <div class="hud-item phrases">💬 <b id="phraseCount">0</b> 表达</div>
-    <button class="btn btn-ghost" id="btnBook">📚 词汇册</button>
+      <button class="btn btn-ghost" id="btnBook">📚 词汇册</button>
+    <button class="btn btn-ghost" id="btnReview">⏱️ 今日复习</button>
     <button class="btn btn-ghost" id="btnMap">🗺️ 地图</button>
   </div>
 </header>
@@ -21,9 +22,15 @@
   <!-- 场景选择地图 -->
   <section id="mapView" class="view">
     <div class="home-tabs" id="homeTabs">
+      <button type="button" class="home-tab" data-tab="biz">💼 商务英语</button>
       <button type="button" class="home-tab" data-tab="vlog">📺 慢速生活</button>
       <button type="button" class="home-tab" data-tab="scenes">🗺️ 场景冒险</button>
-      <button type="button" class="home-tab" data-tab="grammar">🎓 语法闯关</button>
+      <button type="button" class="home-tab" data-tab="practice">🎯 练习</button>
+    </div>
+    <div class="home-pane hidden" id="paneBiz">
+      <h1 class="map-title">跟非洲、俄罗斯、东南亚客户开会，先听懂，再说清</h1>
+      <p class="map-sub">These are real meetings, not textbook English. 5 分钟一题，练的是你明天就要用的英语。</p>
+      <div class="biz-entry" id="bizEntry"></div>
     </div>
     <div class="home-pane" id="paneVlog">
       <h1 class="map-title">不敢开口？先从你每天都会遇到的英语开始</h1>
@@ -47,8 +54,8 @@
       <div class="scene-grid" id="sceneGrid"></div>
     </div>
     <div class="home-pane hidden" id="paneGrammar">
-      <h1 class="map-title">语法也能闯关玩</h1>
-      <p class="map-sub">修句师 · 句子工厂 · 语法侦探 + 发音辨音，把最磨人的语法变成闯关小游戏。</p>
+      <h1 class="map-title">每天几分钟，专门补强薄弱点</h1>
+      <p class="map-sub">语法、发音、错题重刷，把听懂、说对、写准练出来。</p>
       <div class="grammar-entry-grid" id="grammarEntry"></div>
     </div>
   </section>
@@ -88,12 +95,46 @@
 <!-- toast -->
 <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
+<!-- 每日复习 -->
+<div class="overlay hidden" id="reviewOverlay">
+  <div class="panel review-panel" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
+    <div class="panel-head">
+      <h2 id="reviewTitle">⏱️ 今日复习</h2>
+      <button class="btn btn-ghost" id="btnCloseReview" type="button">✕</button>
+    </div>
+    <div id="reviewBody"></div>
+  </div>
+</div>
+
+<!-- 跟读练习 -->
+<div class="overlay hidden" id="speakOverlay">
+  <div class="panel speak-panel" role="dialog" aria-modal="true" aria-labelledby="speakTitle">
+    <div class="panel-head">
+      <h2 id="speakTitle">跟读练习</h2>
+      <button class="btn btn-ghost" id="btnCloseSpeak" type="button">✕</button>
+    </div>
+    <p class="speak-prompt" id="speakPrompt"></p>
+    <p class="speak-status" id="speakStatus" aria-live="polite">点击开始，然后读出这句话。</p>
+    <div class="speak-meter" aria-hidden="true"><span id="speakMeterFill"></span></div>
+    <div class="speak-actions">
+      <button class="btn btn-ghost" id="btnListenSpeak" type="button">🔊 先听一遍</button>
+      <button class="btn btn-primary" id="btnStartSpeak" type="button">🎙️ 开始跟读</button>
+      <button class="btn btn-ghost hidden" id="btnStopSpeak" type="button">⏹ 停止录音</button>
+      <button class="btn btn-ghost hidden" id="btnMicHelp" type="button">查看麦克风设置</button>
+    </div>
+    <div class="speak-result hidden" id="speakResult"></div>
+  </div>
+</div>
+
 <script src="data.js"></script>
+<script src="business-data.js"></script>
+<script src="accent-data.js"></script>
 <script src="vlogs.js"></script>
 <script src="game.js"></script>
 <script src="vlog.js"></script>
 <script src="grammar-data.js"></script>
 <script src="sound-data.js"></script>
 <script src="grammar.js"></script>
+<script src="business.js"></script>
 </body>
 </html>

@@ -872,22 +872,28 @@ function renderVlogSetsInto(container) {
 function initHomeTabs() {
   const tabs = $("homeTabs");
   if (!tabs) return;
-  // 恢复上次选择的 tab（新访客默认「慢速生活」：先听懂，再开口）
-  let active = "vlog";
-  try { active = sessionStorage.getItem("ewHomeTab") || "vlog"; } catch (e) {}
-  if (active !== "vlog" && active !== "scenes" && active !== "grammar") active = "vlog";
+  // 恢复上次选择的 tab（新访客默认「商务英语」：目标用户是外贸/跨境从业者）
+  let active = "biz";
+  try { active = sessionStorage.getItem("ewHomeTab") || "biz"; } catch (e) {}
+  if (!["biz", "vlog", "scenes", "practice"].includes(active)) active = "biz";
+  window.switchHomeTab = switchTo;
   function switchTo(tab) {
     active = tab;
     try { sessionStorage.setItem("ewHomeTab", tab); } catch (e) {}
     tabs.querySelectorAll(".home-tab").forEach((b) => {
       b.classList.toggle("active", b.dataset.tab === tab);
     });
+    const paneB = $("paneBiz");
+    if (paneB) {
+      paneB.classList.toggle("hidden", tab !== "biz");
+      if (tab === "biz" && typeof renderBizEntry === "function") renderBizEntry();
+    }
     $("paneVlog").classList.toggle("hidden", tab !== "vlog");
     $("paneScenes").classList.toggle("hidden", tab !== "scenes");
     const paneG = $("paneGrammar");
     if (paneG) {
-      paneG.classList.toggle("hidden", tab !== "grammar");
-      if (tab === "grammar" && typeof renderGrammarEntry === "function") renderGrammarEntry();
+      paneG.classList.toggle("hidden", tab !== "practice");
+      if (tab === "practice" && typeof renderGrammarEntry === "function") renderGrammarEntry();
     }
     if (tab === "vlog") renderVlogSetsInto($("homeVlogSets"));
   }
