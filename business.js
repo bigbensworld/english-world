@@ -78,23 +78,39 @@ function accentStopAudio() {
   }
 }
 // 播放某个口音版本的句子
+// iOS 关键点：Audio 元素的创建 + play() 必须在点击的同步调用栈里完成。
+// 所以这里先同步做出决定（读已缓存的索引），再同步创建并播放；索引未就绪时才走异步。
 function accentPlay(itemId, accentId, onEnd) {
-  return accentLoadIndex().then((idx) => {
-    const item = ACCENT_ITEMS.find((x) => x.id === itemId);
-    const key = itemId + "_" + accentId;
-    const has = idx && idx[key];
+  unlockAudio(); // 借这次点击解锁音频播放权限（幂等）
+  const item = ACCENT_ITEMS.find((x) => x.id === itemId);
+  const key = itemId + "_" + accentId;
+
+  const doPlay = (hasAudio) => {
     accentStopAudio();
-    if (!has) {
-      // 降级：用浏览器 TTS 念（听不出该口音，但至少能练）
+    if (!hasAudio) {
       if (item) speak(item.en, 0.85, null, onEnd);
       return false;
     }
     const el = new Audio("audio/accent/" + key + ".mp3");
     accentAudio = el;
+    el.volume = 1;
     el.onended = () => { if (accentAudio === el) accentAudio = null; onEnd && onEnd(); };
     el.onerror = () => { if (item) speak(item.en, 0.85, null, onEnd); };
-    void el.play().catch(() => { if (item) speak(item.en, 0.85, null, onEnd); });
+    const p = el.play();
+    if (p && p.catch) p.catch(() => { if (item) speak(item.en, 0.85, null, onEnd); });
     return true;
+  };
+
+  // 索引已在内存 → 同步播放（保住手势）
+  if (accentIndex) {
+    doPlay(!!accentIndex[key]);
+    return Promise.resolve(true);
+  }
+  // 索引还没加载完 → 异步补上（首次进入时触发，通常已被导航时预取）
+  return accentLoadIndex().then((idx) => {
+    const has = !!(idx && idx[key]);
+    doPlay(has);
+    return has;
   });
 }
 
@@ -221,6 +237,7 @@ function accentRenderQuestion() {
     btn.className = "acc-btn";
     btn.innerHTML = `<div class="acc-flag">${a.flag}</div><div class="acc-name">${a.name}</div><div class="acc-play">▶ 听</div>`;
     btn.onclick = () => {
+      unlockAudio(); // 第一次点击即解锁 iOS 音频权限
       grid.querySelectorAll(".acc-btn").forEach((b) => b.classList.remove("playing"));
       btn.classList.add("playing");
       accentPlay(it.id, a.id, () => btn.classList.remove("playing"));
@@ -228,6 +245,7 @@ function accentRenderQuestion() {
       if (hint) hint.innerHTML = `<b>${a.name}</b> · ${a.note}`;
       // 听过任何一个口音后解锁选项
       accentState.listened = true;
+      accentState.activeAccent = a.id;
       renderAccentOptions(it);
     };
     grid.appendChild(btn);
@@ -410,6 +428,18 @@ function renderBizEntry() {
 // ============================================================
 // 四、初始化（本文件最后加载）
 // ============================================================
+
+// 全局兜底解锁：任意一次点击/触摸都把音频权限打开（幂等，成本近零）。
+// iOS Safari 只允许「用户手势的同步调用栈」内启动音频，越早解锁越安全。
+if (typeof unlockAudio === "function") {
+  const unlockOnce = () => {
+    unlockAudio();
+  };
+  ["pointerdown", "touchend", "click"].forEach((ev) => {
+    document.addEventListener(ev, unlockOnce, { once: true, passive: true });
+  });
+}
+
 accentLoad();
 accentLoadIndex();
 if (typeof renderBizEntry === "function") {
