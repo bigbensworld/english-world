@@ -426,6 +426,92 @@ function renderBizEntry() {
 }
 
 // ============================================================
+// 五、音频自检面板（audio check）
+// 用途：用户报「没声音」时，一点就能看出是资源、解码、还是浏览器策略的问题。
+// ============================================================
+function runAudioCheck() {
+  const out = $("audioCheckOut");
+  if (!out) return;
+  out.innerHTML = `<div class="ac-line">检测中…</div>`;
+
+  const lines = [];
+  const add = (ok, label, detail) => {
+    lines.push({ ok, label, detail });
+    out.innerHTML = lines.map((l) =>
+      `<div class="ac-line ${l.ok === true ? "ok" : l.ok === false ? "no" : "info"}">
+        <span class="ac-mark">${l.ok === true ? "✅" : l.ok === false ? "❌" : "•"}</span>
+        <span class="ac-label">${l.label}</span>
+        <span class="ac-detail">${l.detail || ""}</span>
+      </div>`).join("");
+  };
+
+  const ua = navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/.test(ua);
+  const isSafari = isIOS || (/Macintosh/.test(ua) && !/Chrome|Chromium|Edg\//.test(ua));
+
+  add(null, "浏览器", (isIOS ? "iOS " : "") + (isSafari ? "Safari/WebKit" : "Chromium 系"));
+  add(null, "音频解锁状态", typeof audioUnlocked !== "undefined" && audioUnlocked ? "已解锁" : "未解锁（点一下页面即可）");
+
+  // 1) 检查语音合成
+  const voices = (() => { try { return speechSynthesis.getVoices() || []; } catch (e) { return []; } })();
+  const enVoice = voices.find((v) => /^en/i.test(v.lang));
+  add(voices.length > 0, "语音引擎", voices.length ? `共 ${voices.length} 个语音` + (enVoice ? `，英语：${enVoice.name}` : "，⚠️ 无英语语音") : "⚠️ 未加载到任何语音（点了页面后再试）");
+
+  // 2) 真实播放一个 mp3，测声波电平
+  add(null, "正在测试 mp3 输出…", "");
+  (async () => {
+    let peak = 0, err = null, duration = 0;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const ac = new AC();
+      await ac.resume();
+      const el = new Audio("audio/accent/qty1_ng.mp3");
+      el.volume = 1;
+      const src = ac.createMediaElementSource(el);
+      const an = ac.createAnalyser();
+      an.fftSize = 2048;
+      src.connect(an);
+      an.connect(ac.destination);
+      await el.play();
+      duration = el.duration || 0;
+      const buf = new Uint8Array(an.fftSize);
+      const t0 = performance.now();
+      while (performance.now() - t0 < 1800) {
+        an.getByteTimeDomainData(buf);
+        let sum = 0;
+        for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; sum += v * v; }
+        const rms = Math.sqrt(sum / buf.length);
+        if (rms > peak) peak = rms;
+        await new Promise((r) => setTimeout(r, 40));
+      }
+      el.pause();
+      ac.close();
+    } catch (e) {
+      err = e.name + ": " + e.message;
+    }
+    // 替换掉「测试中」那条
+    lines.pop();
+    if (err) {
+      add(false, "mp3 播放失败", err);
+    } else {
+      add(peak > 0.001, "mp3 声波输出", `电平 ${peak.toFixed(3)}，时长 ${duration.toFixed(1)}s` +
+        (peak > 0.001 ? "" : "（电平为 0 = 没真正出声）"));
+    }
+    add(null, "提示", peak > 0.001
+      ? "音频通道正常。若你仍听不到，请检查：① 系统/浏览器音量 ② 标签页是否被静音 ③ 输出设备选择"
+      : "音频通道无输出。常见原因：系统静音、标签页被静音、输出设备不对、或浏览器音频服务异常");
+  })();
+}
+
+function openAudioCheck() {
+  const ov = $("audioCheckOverlay");
+  if (!ov) return;
+  unlockAudio(); // 借这次点击解锁
+  ov.classList.remove("hidden");
+  runAudioCheck();
+}
+
+// ============================================================
 // 四、初始化（本文件最后加载）
 // ============================================================
 
@@ -445,3 +531,13 @@ accentLoadIndex();
 if (typeof renderBizEntry === "function") {
   try { renderBizEntry(); } catch (e) {}
 }
+
+// 自检面板按钮
+(function bindAudioCheck() {
+  const btn = document.getElementById("btnAudioCheck");
+  const close = document.getElementById("btnCloseAudioCheck");
+  const ov = document.getElementById("audioCheckOverlay");
+  if (btn) btn.onclick = openAudioCheck;
+  if (close) close.onclick = () => ov && ov.classList.add("hidden");
+  if (ov) ov.addEventListener("click", (e) => { if (e.target === ov) ov.classList.add("hidden"); });
+})();

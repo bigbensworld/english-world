@@ -1199,3 +1199,19 @@ main { max-width: 980px; margin: 0 auto; padding: 26px 18px 60px; }
 /* ---------- 会议室场景主题 ---------- */
 .stage.theme-meeting { --scene-accent: #2f6f9f; --scene-accent-soft: #e2eef7; }
 .stage.theme-accent { --scene-accent: #2f6f9f; --scene-accent-soft: #e2eef7; }
+
+/* ---------- 声音检测面板 ---------- */
+.audio-check-panel { max-width: 560px; width: 92vw; }
+.ac-intro { font-size: 13px; line-height: 1.65; color: var(--muted); margin-bottom: 14px; }
+.ac-out { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; min-height: 60px; }
+.ac-line {
+  display: flex; align-items: flex-start; gap: 9px;
+  padding: 10px 13px; border-radius: 10px; font-size: 13px; line-height: 1.55;
+  background: var(--page-bg);
+}
+.ac-line.ok { background: #f2faf4; }
+.ac-line.no { background: var(--error-red-soft); }
+.ac-mark { flex-shrink: 0; }
+.ac-label { font-weight: 700; flex-shrink: 0; }
+.ac-detail { color: var(--text-secondary); word-break: break-word; }
+.ac-actions { display: flex; gap: 10px; }

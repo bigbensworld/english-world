@@ -748,16 +748,21 @@ let speakSlowTimer = null;
 function speakSlow(text, rate, onWord, onEnd) {
   if (!("speechSynthesis" in window)) { if (onEnd) onEnd(); return; }
   speechSynthesis.cancel();
-  // Chrome 已知 bug：cancel() 后立即 speak() 会被一起吞掉（表现为"没生效"/无声）。
-  // 修复：延迟一小段时间再播，并 resume 防止引擎处于暂停态。
-  clearTimeout(speakSlowTimer);
-  speakSlowTimer = setTimeout(() => {
-    try { speechSynthesis.resume(); } catch (e) { /* ignore */ }
+  try { speechSynthesis.resume(); } catch (e) { /* ignore */ }
+
+  const utter = () => {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "en-US";
     u.rate = rate || 0.55; // 慢 vlog 语速
     u.pitch = 1;
     u.volume = 1;
+    try {
+      const vs = speechSynthesis.getVoices() || [];
+      if (vs.length) {
+        const en = vs.find((v) => /^en-US/i.test(v.lang)) || vs.find((v) => /^en/i.test(v.lang));
+        if (en) u.voice = en;
+      }
+    } catch (e) {}
     if (onWord) {
       u.onboundary = (e) => {
         if (e.name === "word" || e.charIndex !== undefined) onWord(e.charIndex);
@@ -768,7 +773,19 @@ function speakSlow(text, rate, onWord, onEnd) {
       u.onerror = onEnd;
     }
     speechSynthesis.speak(u);
-  }, 150);
+  };
+
+  // Chrome 已知 bug：cancel() 后立即 speak() 会被一起吞掉 → 延迟 150ms。
+  // 但 iOS/WebKit 要求 TTS 在用户手势的同步栈内，延迟会导致静默丢弃 → 走同步。
+  const ua = navigator.userAgent;
+  const isApple = /iPhone|iPad|iPod/.test(ua) ||
+    (/Macintosh/.test(ua) && !/Chrome|Chromium|Edg\//.test(ua));
+  clearTimeout(speakSlowTimer);
+  if (isApple) {
+    utter();
+  } else {
+    speakSlowTimer = setTimeout(utter, 150);
+  }
 }
 
 // ---------- Phase 2: 预生成音频（mp3 + 词级时间戳，三端统一逐词高亮） ----------

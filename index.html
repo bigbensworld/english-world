@@ -15,6 +15,7 @@
       <button class="btn btn-ghost" id="btnBook">📚 词汇册</button>
     <button class="btn btn-ghost" id="btnReview">⏱️ 今日复习</button>
     <button class="btn btn-ghost" id="btnMap">🗺️ 地图</button>
+    <button class="btn btn-ghost" id="btnAudioCheck" title="听不到声音？点这里检测">🔈 声音检测</button>
   </div>
 </header>
 
@@ -123,6 +124,21 @@
       <button class="btn btn-ghost hidden" id="btnMicHelp" type="button">查看麦克风设置</button>
     </div>
     <div class="speak-result hidden" id="speakResult"></div>
+  </div>
+</div>
+
+<!-- 声音检测 -->
+<div class="overlay hidden" id="audioCheckOverlay">
+  <div class="panel audio-check-panel" role="dialog" aria-modal="true" aria-labelledby="audioCheckTitle">
+    <div class="panel-head">
+      <h2 id="audioCheckTitle">🔈 声音检测</h2>
+      <button class="btn btn-ghost" id="btnCloseAudioCheck" type="button">✕</button>
+    </div>
+    <p class="ac-intro">点「开始检测」会真实播放一段音频并测量输出电平。如果电平为 0，说明问题在设备或浏览器，不在网页。</p>
+    <div class="ac-out" id="audioCheckOut"></div>
+    <div class="ac-actions">
+      <button class="btn btn-primary" type="button" onclick="runAudioCheck()">开始检测</button>
+    </div>
   </div>
 </div>
 
